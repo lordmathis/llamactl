@@ -20,7 +20,7 @@ By default, authentication is required. If you don't configure a management API 
 For Web UI access:
 1. Navigate to the web UI
 2. Enter your Management API Key
-3. Bearer token is stored for the session
+3. Bearer token is stored in the browser's `localStorage` until you log out
 
 ### Theme Support
 

@@ -97,7 +97,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       }
 
       try {
-        const storedKey = sessionStorage.getItem(AUTH_STORAGE_KEY)
+        const storedKey = localStorage.getItem(AUTH_STORAGE_KEY)
         if (storedKey) {
           const isValid = await validateApiKey(storedKey)
           if (isValid) {
@@ -107,7 +107,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
             return
           }
           // Invalid key, remove it
-          sessionStorage.removeItem(AUTH_STORAGE_KEY)
+          localStorage.removeItem(AUTH_STORAGE_KEY)
         }
 
         if (whoami?.authenticated && whoami.user) {
@@ -118,7 +118,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       } catch (err) {
         console.error('Error loading stored auth:', err)
         // Clear potentially corrupted storage
-        sessionStorage.removeItem(AUTH_STORAGE_KEY)
+        localStorage.removeItem(AUTH_STORAGE_KEY)
       } finally {
         setIsLoading(false)
       }
@@ -131,7 +131,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   // back to the login dialog
   useEffect(() => {
     const onUnauthorized = () => {
-      sessionStorage.removeItem(AUTH_STORAGE_KEY)
+      localStorage.removeItem(AUTH_STORAGE_KEY)
       setApiKey(null)
       setUser(null)
       setAuthMethod(null)
@@ -154,7 +154,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       }
 
       // Store the key and update state
-      sessionStorage.setItem(AUTH_STORAGE_KEY, key)
+      localStorage.setItem(AUTH_STORAGE_KEY, key)
       setApiKey(key)
       setAuthMethod('key')
       setIsAuthenticated(true)
@@ -177,7 +177,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         keepalive: true,
       }).catch(() => {})
     }
-    sessionStorage.removeItem(AUTH_STORAGE_KEY)
+    localStorage.removeItem(AUTH_STORAGE_KEY)
     setApiKey(null)
     setUser(null)
     setAuthMethod(null)

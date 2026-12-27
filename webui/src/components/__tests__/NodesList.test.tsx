@@ -61,7 +61,7 @@ function renderNodesList() {
 describe('NodesList', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    window.sessionStorage.setItem(
+    window.localStorage.setItem(
       'llamactl_management_key',
       'test-api-key-123',
     );

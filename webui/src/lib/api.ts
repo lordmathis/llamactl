@@ -17,8 +17,8 @@ async function apiCall<T>(
 ): Promise<T> {
   const url = `${API_BASE}${endpoint}`;
 
-  // Get auth token from sessionStorage (same as AuthContext)
-  const storedKey = sessionStorage.getItem('llamactl_management_key');
+  // Get auth token from localStorage (same as AuthContext)
+  const storedKey = localStorage.getItem('llamactl_management_key');
 
   // Prepare headers with auth
   const headers: Record<string, string> = {

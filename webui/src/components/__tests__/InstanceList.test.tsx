@@ -67,7 +67,7 @@ describe('InstanceList - State Management and UI Logic', () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
-    window.sessionStorage.setItem('llamactl_management_key', DUMMY_API_KEY)
+    window.localStorage.setItem('llamactl_management_key', DUMMY_API_KEY)
     global.fetch = vi.fn(() => Promise.resolve(new Response(null, { status: 200 })))
   })
 

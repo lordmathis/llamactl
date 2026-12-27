@@ -88,7 +88,7 @@ describe('App Component - Critical Business Logic Only', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     vi.mocked(instancesApi.list).mockResolvedValue(mockInstances)
-    window.sessionStorage.setItem('llamactl_management_key', 'test-api-key-123')
+    window.localStorage.setItem('llamactl_management_key', 'test-api-key-123')
     global.fetch = vi.fn(() => Promise.resolve(new Response(null, { status: 200 })))
     
     // Mock window.matchMedia for dark mode functionality
